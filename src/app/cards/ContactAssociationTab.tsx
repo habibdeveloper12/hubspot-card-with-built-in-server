@@ -250,7 +250,7 @@ const Extension: React.FC<ExtensionProps> = ({
       {/* Header */}
       <Flex direction="row" justify="between" align="center">
         <Text format={{ fontWeight: "bold", fontSize: "lg" }}>
-          Class Enrollments for {contactName}
+          Class Enrolments for {contactName}
         </Text>
         <Button onClick={fetchData} disabled={loading}>
           {loading ? "Loading..." : "Refresh"}
@@ -276,9 +276,9 @@ const Extension: React.FC<ExtensionProps> = ({
                 <TableHeader>Student Name</TableHeader>
                 <TableHeader>Email</TableHeader>
                 <TableHeader>Status</TableHeader>
-                <TableHeader>Start Date</TableHeader>
-                <TableHeader>Finish Date</TableHeader>
-                <TableHeader>Amount Paid</TableHeader>
+                <TableHeader>Actual Completion</TableHeader>
+                <TableHeader>Commencement</TableHeader>
+
                 <TableHeader>Student ID</TableHeader>
                 <TableHeader>Actions</TableHeader>
               </TableRow>
@@ -317,7 +317,7 @@ const Extension: React.FC<ExtensionProps> = ({
                       <TableCell width={"min"}>
                         {formatDate(ce.finish_date)}
                       </TableCell>
-                      <TableCell>{formatCurrency(ce.amount_paid)}</TableCell>
+
                       <TableCell>{ce.student_enrolment_id || "—"}</TableCell>
                       <TableCell>
                         <Flex gap="xs">
@@ -358,8 +358,8 @@ const Extension: React.FC<ExtensionProps> = ({
                                     <TableHeader>Code</TableHeader>
                                     <TableHeader>Status</TableHeader>
                                     <TableHeader>Start</TableHeader>
-                                    <TableHeader>Finish</TableHeader>
-                                    <TableHeader>Paid</TableHeader>
+                                    <TableHeader>End</TableHeader>
+
                                     {/* Workshop columns */}
                                     <TableHeader>Workshop Name</TableHeader>
                                     <TableHeader>HRWL Outcome</TableHeader>
@@ -405,9 +405,7 @@ const Extension: React.FC<ExtensionProps> = ({
                                         <TableCell width={"min"}>
                                           {formatDate(unit.finish_date)}
                                         </TableCell>
-                                        <TableCell>
-                                          {formatCurrency(unit.amount_paid)}
-                                        </TableCell>
+
                                         {/* Workshop fields */}
                                         <TableCell width={"min"}>
                                           {workshop ? (
@@ -459,7 +457,7 @@ const Extension: React.FC<ExtensionProps> = ({
                                               external={false}
                                               size="sm"
                                             >
-                                              View Unit
+                                              View Unit Enrolment
                                             </Button>
                                             {workshop && (
                                               <Button

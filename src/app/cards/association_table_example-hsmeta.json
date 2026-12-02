@@ -1,0 +1,12 @@
+{
+  "config": {
+    "name": "CRM data: Association Table Card",
+    "location": "crm.record.tab",
+    "entrypoint": "/app/cards/AssociationTableExtension.tsx",
+    "objectTypes": [
+      "p_classes"
+    ]
+  },
+  "uid": "association_table_example",
+  "type": "card"
+}

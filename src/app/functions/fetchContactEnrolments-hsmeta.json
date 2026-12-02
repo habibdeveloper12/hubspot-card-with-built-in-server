@@ -1,0 +1,7 @@
+{
+  "config": {
+    "entrypoint": "app/functions/fetchContactEnrolments.js"
+  },
+  "uid": "fetchContactEnrolments",
+  "type": "app-function"
+}

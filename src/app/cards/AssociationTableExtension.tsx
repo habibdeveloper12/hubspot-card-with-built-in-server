@@ -14,6 +14,7 @@ import {
   Icon,
   Card,
   Link,
+  Box,
 } from "@hubspot/ui-extensions";
 
 // Register the extension for the Class object
@@ -387,9 +388,9 @@ const Extension = ({ context, addAlert, fetchCrmObjectProperties }: any) => {
                   <TableHeader width="max">Student Name</TableHeader>
                   <TableHeader>Email</TableHeader>
                   <TableHeader>Status</TableHeader>
-                  <TableHeader>Start Date</TableHeader>
-                  <TableHeader>Finish Date</TableHeader>
-                  <TableHeader>Amount Paid</TableHeader>
+                  <TableHeader>Actual Completion</TableHeader>
+                  <TableHeader>Commencement</TableHeader>
+
                   <TableHeader>Student ID</TableHeader>
                   <TableHeader>Actions</TableHeader>
                 </TableRow>
@@ -437,9 +438,7 @@ const Extension = ({ context, addAlert, fetchCrmObjectProperties }: any) => {
                         <TableCell width="min">
                           {formatDate(enrolment.finish_date)}
                         </TableCell>
-                        <TableCell width="min">
-                          {formatCurrency(enrolment.amount_paid)}
-                        </TableCell>
+
                         <TableCell width="max">
                           {enrolment.student_enrolment_id || "-"}
                         </TableCell>
@@ -473,6 +472,16 @@ const Extension = ({ context, addAlert, fetchCrmObjectProperties }: any) => {
 
                       {/* Expanded row: Unit Enrolments + Workshop columns */}
                       {isClassExpanded && (
+                        // <Box
+                        //   style={{
+                        //     overflowX: "auto",
+                        //     width: "100%",
+                        //     display: "block",
+                        //     maxWidth: "100%",
+                        //   }}
+                        // >
+                        //
+                        //   <Box style={{ maxWidth: "600px" }}>
                         <TableRow>
                           <TableCell colSpan={8}>
                             <Flex
@@ -493,7 +502,6 @@ const Extension = ({ context, addAlert, fetchCrmObjectProperties }: any) => {
                                       <TableHeader>Start Date</TableHeader>
                                       <TableHeader>Finish Date</TableHeader>
                                       <TableHeader>Enrolment Date</TableHeader>
-                                      <TableHeader>Amount Paid</TableHeader>
                                       {/* Workshop columns */}
                                       <TableHeader>Workshop Name</TableHeader>
                                       <TableHeader>Workshop Code</TableHeader>
@@ -516,7 +524,9 @@ const Extension = ({ context, addAlert, fetchCrmObjectProperties }: any) => {
                                         >
                                           <TableCell width={"min"}>
                                             <Text
-                                              format={{ fontWeight: "medium" }}
+                                              format={{
+                                                fontWeight: "medium",
+                                              }}
                                             >
                                               <Link
                                                 href={{
@@ -557,11 +567,7 @@ const Extension = ({ context, addAlert, fetchCrmObjectProperties }: any) => {
                                               unitEnrolment.enrolment_date,
                                             )}
                                           </TableCell>
-                                          <TableCell>
-                                            {formatCurrency(
-                                              unitEnrolment.amount_paid,
-                                            )}
-                                          </TableCell>
+
                                           {/* Workshop fields */}
                                           <TableCell>
                                             {workshop ? (
@@ -616,7 +622,7 @@ const Extension = ({ context, addAlert, fetchCrmObjectProperties }: any) => {
                                                 variant="primary"
                                                 size="sm"
                                               >
-                                                View Unit
+                                                View Unit Enrolment
                                               </Button>
                                               {workshop && (
                                                 <Button
@@ -648,6 +654,8 @@ const Extension = ({ context, addAlert, fetchCrmObjectProperties }: any) => {
                             </Flex>
                           </TableCell>
                         </TableRow>
+                        //   </Box>
+                        // </Box>
                       )}
                     </React.Fragment>
                   );

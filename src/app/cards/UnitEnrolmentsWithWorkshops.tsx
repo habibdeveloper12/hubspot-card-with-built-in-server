@@ -251,7 +251,7 @@ const Extension: React.FC<ExtensionProps> = ({
       {/* Header */}
       <Flex direction="row" justify="between" align="center">
         <Text format={{ fontWeight: "bold", fontSize: "lg" }}>
-          Unit of Competency Enrollments
+          Unit of Competency Enrolments for {studentName}
         </Text>
         <Button onClick={fetchData} disabled={loading}>
           {loading ? "Loading..." : "Refresh"}
@@ -278,8 +278,8 @@ const Extension: React.FC<ExtensionProps> = ({
                 <TableHeader>Email</TableHeader>
                 <TableHeader>Status</TableHeader>
                 <TableHeader>Start</TableHeader>
-                <TableHeader>Finish</TableHeader>
-                <TableHeader>Paid</TableHeader>
+                <TableHeader>End</TableHeader>
+
                 <TableHeader>Class Name</TableHeader>
                 {/* Workshop columns */}
                 <TableHeader>Workshop Name</TableHeader>
@@ -322,9 +322,7 @@ const Extension: React.FC<ExtensionProps> = ({
                     <TableCell width={"min"}>
                       {formatDate(unit.finish_date)}
                     </TableCell>
-                    <TableCell width={"min"}>
-                      {formatCurrency(unit.amount_paid)}
-                    </TableCell>
+
                     <TableCell width={"min"}>
                       {data.classEnrolment.class_name || "—"}
                     </TableCell>
@@ -365,7 +363,7 @@ const Extension: React.FC<ExtensionProps> = ({
                           external={false}
                           size="sm"
                         >
-                          View Unit
+                          View Unit Enrolment
                         </Button>
                         {workshop && (
                           <Button

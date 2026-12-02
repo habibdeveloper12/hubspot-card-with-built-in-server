@@ -189,7 +189,7 @@ const Extension: React.FC<ExtensionProps> = ({
     <Flex direction="column" gap="lg">
       <Flex direction="row" justify="between" align="center">
         <Text format={{ fontWeight: "bold", fontSize: "lg" }}>
-          Unit: {unitName} ({data?.unitEnrolment.code || "—"})
+      Workshop Enrolments for {unitName}
         </Text>
         <Button onClick={fetchData} disabled={loading}>
           {loading ? "Loading..." : "Refresh"}
@@ -207,9 +207,9 @@ const Extension: React.FC<ExtensionProps> = ({
 
       {data && (
         <>
-          <Text format={{ fontWeight: "bold" }}>
+          {/* <Text format={{ fontWeight: "bold" }}>
             Workshop Enrolments ({data.workshops.length})
-          </Text>
+          </Text> */}
 
           {data.workshops.length > 0 ? (
             <Table bordered>
@@ -224,7 +224,7 @@ const Extension: React.FC<ExtensionProps> = ({
                   <TableHeader>Finish Date</TableHeader>
                   <TableHeader>Enrol ID</TableHeader>
                   <TableHeader>Delivery</TableHeader>
-                  <TableHeader>Amount Paid</TableHeader>
+                 
                   <TableHeader>Actions</TableHeader>
                 </TableRow>
               </TableHead>
@@ -257,7 +257,7 @@ const Extension: React.FC<ExtensionProps> = ({
                     </TableCell>
                     <TableCell>{w.enrol_id || "—"}</TableCell>
                     <TableCell width={"min"}>{w.delivery || "—"}</TableCell>
-                    <TableCell>{formatCurrency(w.amount_paid)}</TableCell>
+                 
                     <TableCell>
                       <Button
                         href={`https://app.hubspot.com/contacts/${portalId}/record/${WORKSHOP_ENROLMENT_OBJECT_TYPE_ID}/${w.hs_object_id}`}

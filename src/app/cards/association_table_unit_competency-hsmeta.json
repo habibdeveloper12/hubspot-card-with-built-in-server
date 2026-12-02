@@ -1,0 +1,12 @@
+{
+  "config": {
+    "name": "CRM data: Association Table for Unit Competency Enrollments",
+    "location": "crm.record.tab",
+    "entrypoint": "/app/cards/UnitCompetencyTab.tsx",
+    "objectTypes": [
+      "p_unit_of_competency_enrolments"
+    ]
+  },
+  "uid": "association_table_unit_competency",
+  "type": "card"
+}

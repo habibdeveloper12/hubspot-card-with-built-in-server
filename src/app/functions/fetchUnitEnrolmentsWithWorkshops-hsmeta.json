@@ -1,0 +1,7 @@
+{
+  "config": {
+    "entrypoint": "app/functions/fetchUnitEnrolmentsWithWorkshops.js"
+  },
+  "uid": "fetchUnitEnrolmentsWithWorkshops",
+  "type": "app-function"
+}

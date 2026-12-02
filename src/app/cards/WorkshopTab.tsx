@@ -213,7 +213,7 @@ const Extension: React.FC<ExtensionProps> = ({
       {/* Header */}
       <Flex direction="row" justify="between" align="center">
         <Text format={{ fontWeight: "bold", fontSize: "lg" }}>
-          Workshop Enrollments:
+          Workshop Enrolments for {workshopName}
         </Text>
         <Button onClick={fetchData} disabled={loading}>
           {loading ? "Loading..." : "Refresh"}
@@ -250,7 +250,7 @@ const Extension: React.FC<ExtensionProps> = ({
                 <TableHeader>Unit Status</TableHeader>
                 <TableHeader>Unit Start</TableHeader>
                 <TableHeader>Unit Finish</TableHeader>
-                <TableHeader>Unit Paid</TableHeader>
+
                 <TableHeader>Actions</TableHeader>
               </TableRow>
             </TableHead>
@@ -261,7 +261,6 @@ const Extension: React.FC<ExtensionProps> = ({
                   <TableRow key={we.hs_object_id}>
                     <TableCell width={"min"}>
                       {we.given_name || we.contact_data?.firstname || "—"}
-                 
                     </TableCell>
                     <TableCell>
                       <Link
@@ -318,9 +317,7 @@ const Extension: React.FC<ExtensionProps> = ({
                     <TableCell width={"min"}>
                       {unit ? formatDate(unit.finish_date) : "—"}
                     </TableCell>
-                    <TableCell>
-                      {unit ? formatCurrency(unit.amount_paid) : "—"}
-                    </TableCell>
+
                     <TableCell>
                       <Flex gap="xs">
                         <Button
@@ -329,7 +326,7 @@ const Extension: React.FC<ExtensionProps> = ({
                           size="sm"
                           variant="primary"
                         >
-                          View Enrolment
+                          View Workshop Enrolment
                         </Button>
                         {unit && (
                           <Button
@@ -338,7 +335,7 @@ const Extension: React.FC<ExtensionProps> = ({
                             size="sm"
                             variant="primary"
                           >
-                            View Unit
+                            View Unit Enrolment
                           </Button>
                         )}
                       </Flex>

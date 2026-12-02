@@ -1,0 +1,12 @@
+{
+  "config": {
+    "name": "CRM data: Association Table for Workshop",
+    "location": "crm.record.tab",
+    "entrypoint": "/app/cards/WorkshopTab.tsx",
+    "objectTypes": [
+      "p_workshops"
+    ]
+  },
+  "uid": "association_table_workshop",
+  "type": "card"
+}

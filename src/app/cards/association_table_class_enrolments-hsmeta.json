@@ -1,0 +1,12 @@
+{
+  "config": {
+    "name": "CRM data: Association Table for Class Enrolments",
+    "location": "crm.record.tab",
+    "entrypoint": "/app/cards/UnitEnrolmentsWithWorkshops.tsx",
+    "objectTypes": [
+      "p_class_enrolments"
+    ]
+  },
+  "uid": "association_table_class_enrolments",
+  "type": "card"
+}

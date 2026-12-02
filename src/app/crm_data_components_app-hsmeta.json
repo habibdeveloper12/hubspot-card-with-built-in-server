@@ -1,0 +1,34 @@
+{
+  "config": {
+    "auth": {
+      "type": "static",
+      "optionalScopes": [],
+      "requiredScopes": [
+        "crm.objects.companies.write",
+        "crm.schemas.custom.write",
+        "crm.objects.contacts.write",
+        "crm.schemas.deals.read",
+        "crm.objects.deals.read",
+        "crm.objects.companies.read",
+        "crm.objects.deals.write",
+        "crm.schemas.companies.read",
+        "crm.schemas.contacts.read",
+        "crm.schemas.custom.read",
+        "crm.objects.contacts.read",
+        "crm.objects.custom.read"
+      ],
+      "conditionallyRequiredScopes": []
+    },
+    "name": "CRM Data Components App",
+    "description": "This is a private app that shows 2 custom cards. It demonstrates usages of CRM Components",
+    "isUserLevel": false,
+    "distribution": "PRIVATE",
+    "permittedUrls": {
+      "img": [],
+      "fetch": [],
+      "iframe": []
+    }
+  },
+  "uid": "crm_data_components_app",
+  "type": "app"
+}

@@ -1,0 +1,12 @@
+{
+  "config": {
+    "name": "CRM data: Association Table for Contact",
+    "location": "crm.record.tab",
+    "entrypoint": "/app/cards/ContactAssociationTab.tsx",
+    "objectTypes": [
+      "contacts"
+    ]
+  },
+  "uid": "association_table_for_contact",
+  "type": "card"
+}

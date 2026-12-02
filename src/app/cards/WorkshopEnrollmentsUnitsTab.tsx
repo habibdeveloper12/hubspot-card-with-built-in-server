@@ -220,8 +220,9 @@ const Extension: React.FC<ExtensionProps> = ({
     <Flex direction="column" gap="lg">
       <Flex direction="row" justify="between" align="center">
         <Text format={{ fontWeight: "bold", fontSize: "lg" }}>
-          Workshop Enrollments: {workshopName} (
-          {data?.workshopEnrolment.code || "—"})
+          {/* Workshop Enrollments: {workshopName} (
+          {data?.workshopEnrolment.code || "—"}) */}
+          Unit of Competency Enrolments for {workshopName}
         </Text>
         <Button onClick={fetchData} disabled={loading}>
           {loading ? "Loading..." : "Refresh"}
@@ -239,9 +240,9 @@ const Extension: React.FC<ExtensionProps> = ({
 
       {data && (
         <>
-          <Text format={{ fontWeight: "bold" }}>
-            Unit of Competency Enrollments ({data.units.length})
-          </Text>
+          {/* <Text format={{ fontWeight: "bold" }}>
+            Unit of Competency Enrolments ({data.units.length})
+          </Text>  */}
 
           {data.units.length > 0 ? (
             <Table bordered>
@@ -252,11 +253,11 @@ const Extension: React.FC<ExtensionProps> = ({
                   <TableHeader>Email</TableHeader>
                   <TableHeader>Status</TableHeader>
                   <TableHeader>Start Date</TableHeader>
-                  <TableHeader>Finish Date</TableHeader>
-                  <TableHeader>Amount Paid</TableHeader>
+                  <TableHeader>End Date</TableHeader>
+
                   {/* Class Enrolment columns */}
                   <TableHeader>Class Enrolment (Student)</TableHeader>
-              
+
                   <TableHeader>Class Enrolment Status</TableHeader>
                   <TableHeader>Class Enrolment ID</TableHeader>
                   {/* Class columns (optional) */}
@@ -292,7 +293,7 @@ const Extension: React.FC<ExtensionProps> = ({
                     <TableCell width={"min"}>
                       {formatDate(unit.finish_date)}
                     </TableCell>
-                    <TableCell>{formatCurrency(unit.amount_paid)}</TableCell>
+
                     {/* Class Enrolment */}
                     <TableCell>
                       {unit.class_enrolment
@@ -331,7 +332,9 @@ const Extension: React.FC<ExtensionProps> = ({
                       )}{" "}
                     </TableCell>
                     {/* Class */}
-                    <TableCell width={"min"}>{unit.class?.class_name || "—"}</TableCell>
+                    <TableCell width={"min"}>
+                      {unit.class?.class_name || "—"}
+                    </TableCell>
                     <TableCell>
                       {unit.class ? (
                         <StatusTag
@@ -356,7 +359,7 @@ const Extension: React.FC<ExtensionProps> = ({
                           external={false}
                           size="sm"
                         >
-                          View Unit
+                          View Unit Enrolment
                         </Button>
                         {unit.class_enrolment && (
                           <Button
